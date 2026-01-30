@@ -22,7 +22,7 @@ function qpe_ajax_load_products() {
 
     foreach ($q->posts as $post) {
         $product = wc_get_product($post->ID);
-        require plugin_dir_path(__FILE__) . '../views/product-row.php';
+        require plugin_dir_path(__FILE__) . '../templates/product-row.php';
     }
 
     $html = ob_get_clean();

@@ -46,7 +46,7 @@ quick-product-editor/
 │ ├── quick-product-editor-vi.po
 │ └── quick-product-editor-vi.mo
 │
-├── views/
+├── templates/
 │ ├── product-row.php # Render từng dòng sản phẩm
 │ └── product-view.php # Giao diện bảng sản phẩm
 │
@@ -59,7 +59,7 @@ quick-product-editor/
 
 - Admin page được render từ `class-page.php`
 - Danh sách sản phẩm load qua AJAX (`class-products.php`)
-- HTML từng sản phẩm được render bằng `views/product-row.php`
+- HTML từng sản phẩm được render bằng `templates/product-row.php`
 - Lưu dữ liệu qua AJAX (`class-save.php`)
 - JS xử lý phân trang, loading, save nằm trong `assets/js/product.js`
 
