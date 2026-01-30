@@ -46,56 +46,92 @@ jQuery(function ($) {
     /* =====================================================
      * PAGINATION (PARENT + CHILD)
      * ===================================================== */
-    const perPage = 10;
     let currentPage = 1;
+    let totalPages = 1;
+    const perPage = 5;
 
-    const parents = $('.qpe-parent');
-    const totalParents = parents.length;
-    const totalPages = Math.ceil(totalParents / perPage);
-
-    function renderPage(page) {
-        currentPage = page;
-
-        $('.qpe-parent, .qpe-child').hide();
-
-        parents
-            .slice((page - 1) * perPage, page * perPage)
-            .each(function () {
-                const parent = $(this);
-                parent.show();
-
-                $('.qpe-child[data-parent="' + parent.data('id') + '"]').show();
-            });
-
-        renderPageNumbers();
-
-        $('.qpe-prev').prop('disabled', currentPage === 1);
-        $('.qpe-next').prop('disabled', currentPage === totalPages);
-    }
-
-    function renderPageNumbers() {
-        let html = '';
+    function renderPagination() {
+        const $pages = $('.qpe-pages');
+        $pages.empty();
 
         for (let i = 1; i <= totalPages; i++) {
-            html += `<button class="button qpe-page ${i === currentPage ? 'button-primary' : ''}" data-page="${i}">${i}</button>`;
+            const btn = $('<button/>', {
+                class: 'button qpe-page' + (i === currentPage ? ' button-primary' : ''),
+                text: i,
+                'data-page': i
+            });
+            $pages.append(btn);
+        }
+    }
+
+    function showTableLoading() {
+
+        let rows = '';
+
+        for (let i = 0; i < 8; i++) {
+            rows += `
+            <tr class="qpe-loading-row">
+                <td><div class="qpe-skel skel-title"></div></td>
+                <td><div class="qpe-skel skel-price"></div></td>
+                <td><div class="qpe-skel skel-price"></div></td>
+                <td><div class="qpe-skel skel-desc"></div></td>
+                <td>
+                    <span class="spinner is-active"></span>
+                </td>
+            </tr>`;
         }
 
-        $('.qpe-pages').html(html);
+        $('.qpe-product-rows').html(rows);
     }
 
-    $(document)
-        .on('click', '.qpe-page', function () {
-            renderPage(parseInt($(this).data('page')));
-        })
-        .on('click', '.qpe-prev', function () {
-            if (currentPage > 1) renderPage(currentPage - 1);
-        })
-        .on('click', '.qpe-next', function () {
-            if (currentPage < totalPages) renderPage(currentPage + 1);
+    function hideTableLoading(html) {
+        $('.qpe-product-rows').html(html);
+    }
+
+    function loadProducts(page = 1) {
+
+        showTableLoading();
+
+        $.post(QPE.ajax_url, {
+            action: 'qpe_load_products',
+            nonce: QPE.nonce,
+            page: page
+        }, function (res) {
+
+            if (!res.success) {
+                alert('Lỗi load sản phẩm');
+                return;
+            }
+
+            hideTableLoading(res.data.html);
+
+            currentPage = page;
+            totalPages = Math.ceil(res.data.total / perPage);
+
+            renderPagination();
         });
-
-    if (totalParents > perPage) {
-        renderPage(1);
     }
+
+    // CLICK SỐ TRANG
+    $(document).on('click', '.qpe-page', function () {
+        loadProducts(parseInt($(this).data('page')));
+    });
+
+    // PREV
+    $('.qpe-prev').on('click', function () {
+        if (currentPage > 1) {
+            loadProducts(currentPage - 1);
+        }
+    });
+
+    // NEXT
+    $('.qpe-next').on('click', function () {
+        if (currentPage < totalPages) {
+            loadProducts(currentPage + 1);
+        }
+    });
+
+    // LOAD LẦN ĐẦU
+    loadProducts(1);
 
 });

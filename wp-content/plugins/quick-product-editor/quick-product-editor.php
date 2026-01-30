@@ -23,8 +23,9 @@ define('QPE_URL', plugin_dir_url(__FILE__));
  * INCLUDE FILES
  * =====================================================
  */
-require_once QPE_PATH . './includes/i18n.php';
-require_once QPE_PATH . './includes/admin-menu.php';
-require_once QPE_PATH . './includes/enqueue.php';
-require_once QPE_PATH . './includes/page-products.php';
-require_once QPE_PATH . './includes/ajax-save-product.php';
+require_once QPE_PATH . './includes/core/class-i18n.php';
+require_once QPE_PATH . './includes/class-main.php';
+require_once QPE_PATH . './includes/core/class-enqueue.php';
+require_once QPE_PATH . './includes/class-page.php';
+require_once QPE_PATH . './includes/class-save.php';
+require_once QPE_PATH . './includes/class-products.php';

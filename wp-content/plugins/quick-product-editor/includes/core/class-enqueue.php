@@ -7,14 +7,14 @@ add_action('admin_enqueue_scripts', function ($hook) {
 
     wp_enqueue_style(
         'qpe-admin-css',
-        plugin_dir_url(__FILE__) . '../assets/css/product.css',
+        plugin_dir_url(__FILE__) . '../../assets/css/product.css',
         [],
         '1.1'
     );
 
     wp_enqueue_script(
         'qpe-admin-js',
-        plugin_dir_url(__FILE__) . '../assets/js/product.js',
+        plugin_dir_url(__FILE__) . '../../assets/js/product.js',
         ['jquery'],
         '1.1',
         true

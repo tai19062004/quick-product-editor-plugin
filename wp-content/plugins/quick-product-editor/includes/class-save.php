@@ -10,6 +10,7 @@ if (!defined('ABSPATH'))
  * - Variation: sửa giá + sale (+ mô tả nếu có)
  * - External: sửa URL + button text
  */
+
 add_action('wp_ajax_qpe_save_product', function () {
 
     check_ajax_referer('qpe_nonce', 'nonce');
@@ -17,6 +18,11 @@ add_action('wp_ajax_qpe_save_product', function () {
     $id = intval($_POST['id'] ?? 0);
     if (!$id) {
         wp_send_json_error(__('ID không hợp lệ', 'quick-product-editor'));
+    }
+
+    // Kiểm tra quyền chỉnh sửa sản phẩm
+    if (!current_user_can('edit_post', $id)) {
+        wp_send_json_error(__('Bạn không có quyền chỉnh sửa sản phẩm này', 'quick-product-editor'), 403);
     }
 
     $product = wc_get_product($id);
@@ -97,3 +103,4 @@ add_action('wp_ajax_qpe_save_product', function () {
 
     wp_send_json_success(__('Đã lưu', 'quick-product-editor'));
 });
+
